@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Formulário de Briefing – Etapas + Timeline</title>
+  <style>
+    @page {
+      margin: 2cm;
+      size: A4;
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #111;
+      color: #eee;
+      --green: #1db954;
+    }
+    .container {
+      max-width: 800px;
+      margin: 1rem auto;
+      padding: 1.2rem;
+      background: #1a1a1a;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+    h1 {
+      text-align: center;
+      color: var(--green);
+      font-weight: 600;
+      font-size: 1.5em;
+      margin-bottom: 0.2em;
+    }
+    .subtitle {
+      text-align: center;
+      color: #aaa;
+      font-size: 0.9em;
+      margin-bottom: 1.5rem;
+    }
+    .timeline {
+      margin-bottom: 1.5rem;
+      padding: 0.8rem;
+      background: #222;
+      border-radius: 8px;
+      border-left: 3px solid var(--green);
+    }
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    .step {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #444;
+      color: #aaa;
+      text-align: center;
+      line-height: 24px;
+      font-size: 0.9em;
+      margin-right: 0.8rem;
+      background: #222;
+    }
+    .step.current {
+      background: var(--green);
+      border-color: var(--green);
+      color: #111;
+    }
+    .step.done {
+      background: #444;
+      color: #aaa;
+    }
+    .step-label {
+      font-size: 0.9em;
+      color: #ccc;
+    }
+
+    .step-content {
+      display: none;
+      margin-top: 0.8rem;
+      padding: 1rem;
+      background: #222;
+      border-radius: 8px;
+      border: 1px solid #333;
+    }
+    .step-content.active {
+      display: block;
+    }
+    .field {
+      margin-bottom: 0.8rem;
+    }
+    .field label {
+      display: block;
+      font-size: 0.9em;
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+      color: #ccc;
+    }
+    .field input[type="text"],
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid #444;
+      background: #222;
+      color: #eee;
+      border-radius: 4px;
+      font-size: 0.95em;
+    }
+    textarea {
+      min-height: 60px;
+      resize: vertical;
+    }
+
+    .check-group {
+      margin: 0.2rem 0;
+    }
+    .check-group label {
+      font-size: 0.9em;
+      color: #ccc;
+    }
+    .checkbox {
+      margin-right: 0.4rem;
+    }
+
+    .buttons {
+      margin-top: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .btn {
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.95em;
+      font-weight: 500;
+    }
+    .btn-primary {
+      background: var(--green);
+      color: #111;
+    }
+    .btn-secondary {
+      background: #333;
+      color: #eee;
+      border: 1px solid #444;
+    }
+
+    .summary {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: #222;
+      border-radius: 8px;
+      border: 1px solid #333;
+    }
+    .summary h2 {
+      font-size: 1em;
+      color: var(--green);
+      margin-bottom: 0.6rem;
+    }
+    .summary p {
+      margin-bottom: 0.3rem;
+      font-size: 0.9em;
+      color: #ccc;
+    }
+    .summary p span {
+      color: #fff;
+    }
+
+    .print-section {
+      display: none;
+    }
+    @media print {
+      body,
+      .container {
+        margin: 0;
+        padding: 0.5rem;
+        font-size: 12px;
+      }
+      .buttons,
+      .no-print {
+        display: none !important;
+      }
+      .print-section {
+        display: block !important;
+      }
+      .step-content {
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Formulário de Briefing</h1>
+    <div class="subtitle">Etapa por etapa com timeline de processo</div>
+
+    <!-- TIMELINE -->
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="step step-1 current">1</div>
+        <div class="step-label">Esse é o primeiro passo: dados iniciais</div>
+      </div>
+      <div class="timeline-item">
+        <div class="step step-2">2</div>
+        <div class="step-label">Esse é o segundo passo: propósito e mercado</div>
+      </div>
+      <div class="timeline-item">
+        <div class="step step-3">3</div>
+        <div class="step-label">Esse é o terceiro passo: público-alvo e diferenciais</div>
+      </div>
+      <div class="timeline-item">
+        <div class="step step-4">4</div>
+        <div class="step-label">Passo final: resumo e geração de PDF</div>
+      </div>
+    </div>
+
+    <!-- ETAPA 1 -->
+    <div class="step-content active" id="step-1">
+      <h2>Etapa 1: Dados Iniciais</h2>
+      <div class="field">
+        <label>Nome da empresa / marca:</label>
+        <input type="text" id="empresa" />
+      </div>
+      <div class="field">
+        <label>Nome do responsável:</label>
+        <input type="text" id="responsavel" />
+      </div>
+      <div class="field">
+        <label>Email:</label>
+        <input type="email" id="email" />
+      </div>
+      <div class="field">
+        <label>Telefone:</label>
+        <input type="text" id="telefone" />
+      </div>
+      <div class="buttons">
+        <button class="btn btn-primary" onclick="goToStep(2)">Próximo</button>
+      </div>
+    </div>
+
+    <!-- ETAPA 2 -->
+    <div class="step-content" id="step-2">
+      <h2>Etapa 2: Propósito e Mercado</h2>
+      <div class="field">
+        <label>Qual é o propósito da sua marca? (por que ela existe?)</label>
+        <textarea id="propósito"></textarea>
+      </div>
+      <div class="field">
+        <label>Qual problema você resolve para seus clientes?</label>
+        <textarea id="problema"></textarea>
+      </div>
+      <div class="field">
+        <label>O que torna sua marca única?</label>
+        <textarea id="unico"></textarea>
+      </div>
+      <div class="field">
+        <label>Posicionamento de preço/qualidade:</label>
+        <div class="check-group">
+          <label><input type="radio" name="posicionamento" class="checkbox" value="Premium"> Premium</label><br>
+          <label><input type="radio" name="posicionamento" class="checkbox" value="Acessível"> Acessível</label><br>
+          <label><input type="radio" name="posicionamento" class="checkbox" value="Intermediária"> Intermediária</label>
+        </div>
+      </div>
+      <div class="buttons">
+        <button class="btn btn-secondary" onclick="goToStep(1)">Voltar</button>
+        <button class="btn btn-primary" onclick="goToStep(3)">Próximo</button>
+      </div>
+    </div>
+
+    <!-- ETAPA 3 -->
+    <div class="step-content" id="step-3">
+      <h2>Etapa 3: Público‑Alvo e Diferenciais</h2>
+      <div class="field">
+        <label>Quem é seu cliente ideal? (perfil geral)</label>
+        <textarea id="cliente-ideal"></textarea>
+      </div>
+      <div class="field">
+        <label>Idade, profissão e estilo de vida principais:</label>
+        <textarea id="perfil-cliente"></textarea>
+      </div>
+      <div class="field">
+        <label>Principais dores do seu cliente:</label>
+        <textarea id="dores"></textarea>
+      </div>
+      <div class="field">
+        <label>Principais diferenciais do seu produto/serviço:</label>
+        <textarea id="diferenciais"></textarea>
+      </div>
+      <div class="buttons">
+        <button class="btn btn-secondary" onclick="goToStep(2)">Voltar</button>
+        <button class="btn btn-primary" onclick="goToStep(4)">Próximo</button>
+      </div>
+    </div>
+
+    <!-- ETAPA 4 – RESUMO E GERAÇÃO PDF -->
+    <div class="step-content" id="step-4">
+      <h2>Etapa 4: Resumo e Geração de PDF</h2>
+      <div class="summary">
+        <h2>Resumo do Briefing</h2>
+        <p><strong>Empresa/marca:</strong> <span id="res-empresa"></span></p>
+        <p><strong>Responsável:</strong> <span id="res-responsavel"></span></p>
+        <p><strong>Email:</strong> <span id="res-email"></span></p>
+        <p><strong>Telefone:</strong> <span id="res-telefone"></span></p>
+        <p><strong>Propósito:</strong> <span id="res-propósito"></span></p>
+        <p><strong>Problema resolvido:</strong> <span id="res-problema"></span></p>
+        <p><strong>O que torna única:</strong> <span id="res-unico"></span></p>
+        <p><strong>Posicionamento:</strong> <span id="res-posicionamento"></span></p>
+        <p><strong>Cliente ideal:</strong> <span id="res-cliente-ideal"></span></p>
+        <p><strong>Perfil do cliente:</strong> <span id="res-perfil-cliente"></span></p>
+        <p><strong>Dores do cliente:</strong> <span id="res-dores"></span></p>
+        <p><strong>Diferenciais:</strong> <span id="res-diferenciais"></span></p>
+      </div>
+
+      <div class="buttons">
+        <button class="btn btn-secondary" onclick="goToStep(3)">Voltar</button>
+        <button class="btn btn-primary" onclick="generatePDF()">Gerar PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEÇÃO DE IMPRESSÃO (PDF) -->
+  <div class="container print-section" id="print-section">
+    <h1>Briefing de Identidade Visual</h1>
+    <p><strong>Empresa/marca:</strong> <span id="print-empresa"></span></p>
+    <p><strong>Responsável:</strong> <span id="print-responsavel"></span></p>
+    <p><strong>Email:</strong> <span id="print-email"></span></p>
+    <p><strong>Telefone:</strong> <span id="print-telefone"></span></p>
+    <p><strong>Propósito:</strong> <span id="print-propósito"></span></p>
+    <p><strong>Problema resolvido:</strong> <span id="print-problema"></span></p>
+    <p><strong>O que torna única:</strong> <span id="print-unico"></span></p>
+    <p><strong>Posicionamento:</strong> <span id="print-posicionamento"></span></p>
+    <p><strong>Cliente ideal:</strong> <span id="print-cliente-ideal"></span></p>
+    <p><strong>Perfil do cliente:</strong> <span id="print-perfil-cliente"></span></p>
+    <p><strong>Dores do cliente:</strong> <span id="print-dores"></span></p>
+    <p><strong>Diferenciais:</strong> <span id="print-diferenciais"></span></p>
+  </div>
+
+  <script>
+    function goToStep(step) {
+      // hide all steps
+      document.querySelectorAll(".step-content").forEach(s => s.classList.remove("active"));
+      document.getElementById("step-" + step).classList.add("active");
+
+      // update timeline
+      document.querySelectorAll(".step").forEach((el, i) => {
+        const currentStep = parseInt(el.classList[0].slice(-1));
+        if (currentStep === step) {
+          el.classList.add("current");
+          el.classList.remove("done");
+        } else if (currentStep < step) {
+          el.classList.add("done");
+          el.classList.remove("current");
+        } else {
+          el.classList.remove("done", "current");
+        }
+      });
+    }
+
+    function generatePDF() {
+      // copy data to print section
+      document.getElementById("print-empresa").textContent = document.getElementById("empresa").value || "Não informado";
+      document.getElementById("print-responsavel").textContent = document.getElementById("responsavel").value || "Não informado";
+      document.getElementById("print-email").textContent = document.getElementById("email").value || "Não informado";
+      document.getElementById("print-telefone").textContent = document.getElementById("telefone").value || "Não informado";
+      document.getElementById("print-propósito").textContent = document.getElementById("propósito").value || "Não informado";
+      document.getElementById("print-problema").textContent = document.getElementById("problema").value || "Não informado";
+      document.getElementById("print-unico").textContent = document.getElementById("unico").value || "Não informado";
+      document.getElementById("print-posicionamento").textContent = document.querySelector('input[name="posicionamento"]:checked')?.value || "Não informado";
+      document.getElementById("print-cliente-ideal").textContent = document.getElementById("cliente-ideal").value || "Não informado";
+      document.getElementById("print-perfil-cliente").textContent = document.getElementById("perfil-cliente").value || "Não informado";
+      document.getElementById("print-dores").textContent = document.getElementById("dores").value || "Não informado";
+      document.getElementById("print-diferenciais").textContent = document.getElementById("diferenciais").value || "Não informado";
+
+      // fill resumo (Etapa 4)
+      document.getElementById("res-empresa").textContent = document.getElementById("empresa").value || "Não informado";
+      document.getElementById("res-responsavel").textContent = document.getElementById("responsavel").value || "Não informado";
+      document.getElementById("res-email").textContent = document.getElementById("email").value || "Não informado";
+      document.getElementById("res-telefone").textContent = document.getElementById("telefone").value || "Não informado";
+      document.getElementById("res-propósito").textContent = document.getElementById("propósito").value || "Não informado";
+      document.getElementById("res-problema").textContent = document.getElementById("problema").value || "Não informado";
+      document.getElementById("res-unico").textContent = document.getElementById("unico").value || "Não informado";
+      document.getElementById("res-posicionamento").textContent = document.querySelector('input[name="posicionamento"]:checked')?.value || "Não informado";
+      document.getElementById("res-cliente-ideal").textContent = document.getElementById("cliente-ideal").value || "Não informado";
+      document.getElementById("res-perfil-cliente").textContent = document.getElementById("perfil-cliente").value || "Não informado";
+      document.getElementById("res-dores").textContent = document.getElementById("dores").value || "Não informado";
+      document.getElementById("res-diferenciais").textContent = document.getElementById("diferenciais").value || "Não informado";
+
+      // open print dialog
+      window.print();
+    }
+  </script>
+</body>
+</html>
